@@ -718,6 +718,444 @@ const ANCIENT_BOOKS: AncientBook[] = [
   },
 
   // -----------------------------------------------------------------------
+  // 3. MAHABHARATA (18 Parvas)
+  // -----------------------------------------------------------------------
+  {
+    id: 'mahabharata',
+    title: 'Mahabharata',
+    sanskritTitle: 'श्रीमन्महाभारतम्',
+    heroImage: '/images/library/mahabharata.webp',
+    heroHighlights: ['18 Parvas', '100,000 Shlokas', 'Fifth Veda Epic'],
+    heroQuote: 'Where there is Dharma and truthful conduct, there alone dwells lasting victory and peace.',
+    heroQuoteSource: 'Mahabharata · Bhishma & Svargarohana Parva',
+    icon: '🛞',
+    color: '#D4A853',
+    author: 'Maharishi Krishna Dvaipayana Vedavyasa',
+    period: '~900 BCE – 400 CE',
+    scope: '18 Parvas · 100,000 Shlokas',
+    tradition: 'Itihasa · Jaya & Panchama Veda',
+    overview:
+      'The world’s longest epic poem, chronicling the Kurukshetra war and the moral dilemmas of Dharma, duty, statecraft, friendship, and spiritual liberation across eighteen great books (Parvas).',
+    fullOnlineUrl: 'https://www.itihasa.io/mahabharata',
+    chapters: [
+      {
+        id: 'maha-parva-1',
+        number: 1,
+        sanskritTitle: 'आदिपर्व',
+        transliteration: 'Adi Parva',
+        englishTitle: 'The Book of Origins & Youthful Rivalry',
+        summary:
+          'Introduces the Kuru lineage, the childhood of the Pandavas and Kauravas, their training under Drona, Draupadi’s swayamvara, and the founding of Indraprastha.',
+        tags: ['Origins', 'Lineage', 'Upbringing', 'Rivalry'],
+        keyShloka: {
+          sanskrit:
+            'नारायणं नमस्कृत्य नरं चैव नरोत्तमम्।\nदेवीं सरस्वतीं व्यासं ततो जयमुदीरयेत्॥',
+          transliteration:
+            'nārāyaṇaṁ namaskṛtya naraṁ caiva narottamam |\ndevīṁ sarasvatīṁ vyāsaṁ tato jayam udīrayet ||',
+          translation:
+            'Bowing before Narayana, Nara the foremost of beings, Goddess Sarasvati, and Sage Vyasa, let the sacred epic of victory (Jaya) be recited.',
+        },
+        coreLesson:
+          'Deep resentments planted in youth grow into crises unless guided early by humility, fairness, and wise mentorship.',
+        modernConnection:
+          'Healthy competition in classrooms and sports builds excellence, whereas jealousy and unfair privilege divide whole teams.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/1/1',
+      },
+      {
+        id: 'maha-parva-2',
+        number: 2,
+        sanskritTitle: 'सभापर्व',
+        transliteration: 'Sabha Parva',
+        englishTitle: 'The Book of the Assembly Hall & Dice Game',
+        summary:
+          'Describes Yudhishthira’s Rajasuya sacrifice in Indraprastha, Duryodhana’s envy, the rigged game of dice, Draupadi’s courageous questioning in court, and the exile decree.',
+        tags: ['Ethics', 'Accountability', 'Justice', 'Pride'],
+        keyShloka: {
+          sanskrit:
+            'न सा सभा यत्र न सन्ति वृद्धा\nवृद्धा न ते ये न वदन्ति धर्मम्।',
+          transliteration:
+            'na sā sabhā yatra na santi vṛddhā\nvṛddhā na te ye na vadanti dharmam |',
+          translation:
+            'That is no true assembly where wise elders are absent; and they are no true elders who fail to speak up for what is right.',
+        },
+        coreLesson:
+          'Silence in the face of injustice weakens every institution; true courage means questioning unfairness respectfully and firmly.',
+        modernConnection:
+          'Standing up when someone is treated unfairly in a group or online space takes more strength than silently going along with the crowd.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/2/1',
+      },
+      {
+        id: 'maha-parva-3',
+        number: 3,
+        sanskritTitle: 'वनपर्व',
+        transliteration: 'Vana Parva',
+        englishTitle: 'The Book of the Forest Exile & Reflection',
+        summary:
+          'Follows the Pandavas through twelve years in the forest, rich with wisdom tales of Nala-Damayanti, Savitri, and the famous Yaksha Prashna dialogue on Dharma.',
+        tags: ['Patience', 'Wisdom', 'Resilience', 'Inquiry'],
+        keyShloka: {
+          sanskrit:
+            'धर्म एव हतो हन्ति धर्मो रक्षति रक्षितः।\nतस्माद्धर्मो न हन्तव्यो मा नो धर्मो हतोऽवधीत्॥',
+          transliteration:
+            'dharma eva hato hanti dharmo rakṣati rakṣitaḥ |\ntasmād dharmo na hantavyo mā no dharmo hato’vadhīt ||',
+          translation:
+            'Righteousness destroyed destroys the destroyer; righteousness protected protects the protector. Therefore Dharma must never be abandoned.',
+        },
+        coreLesson:
+          'Hardship tests character more reliably than comfort; periods of setback can become seasons of deep learning and inner strength.',
+        modernConnection:
+          'Using a difficult year or missed opportunity to read, reflect, and sharpen skills prepares you better than bitterness ever can.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/3/1',
+      },
+      {
+        id: 'maha-parva-4',
+        number: 4,
+        sanskritTitle: 'विराटपर्व',
+        transliteration: 'Virata Parva',
+        englishTitle: 'The Book of Disguise & Humility',
+        summary:
+          'Recounts the Pandavas’ thirteenth year living incognito in King Virata’s court, serving in humble roles before revealing their identities to defend the kingdom.',
+        tags: ['Humility', 'Adaptability', 'Discipline', 'Service'],
+        keyShloka: {
+          sanskrit:
+            'सुखस्य दुःखस्य न कोऽपि दाता\nपरो ददातीति कुबुद्धिरेषा।',
+          transliteration:
+            'sukhasya duḥkhasya na ko’pi dātā\nparo dadātīti kubuddhir eṣā |',
+          translation:
+            'No external person simply hands out joy or sorrow; blaming others for every turn of fortune is narrow thinking.',
+        },
+        coreLesson:
+          'True dignity does not depend on titles or rank; great people perform modest duties faithfully when circumstances require it.',
+        modernConnection:
+          'Helping with everyday unglamorous tasks in a project or family teaches grounded confidence and teamwork.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/4/1',
+      },
+      {
+        id: 'maha-parva-5',
+        number: 5,
+        sanskritTitle: 'उद्योगपर्व',
+        transliteration: 'Udyoga Parva',
+        englishTitle: 'The Book of Effort & Peace Negotiations',
+        summary:
+          'Details tireless diplomatic efforts for peace, including Vidura Niti and Sri Krishna’s final peace mission to Hastinapura before war becomes unavoidable.',
+        tags: ['Diplomacy', 'Peace', 'Communication', 'Statecraft'],
+        keyShloka: {
+          sanskrit:
+            'अक्रोधेन जयेत् क्रोधमसाधुं साधुना जयेत्।\nजयेत् कदर्यं दानेन जयेत् सत्येन चानृतम्॥',
+          transliteration:
+            'akrodhena jayet krodham asādhuṁ sādhunā jayet |\njayet kadaryaṁ dānena jayet satyena cānṛtam ||',
+          translation:
+            'Conquer anger with calmness, unkindness with goodness, greed with generosity, and falsehood with steadfast truth.',
+        },
+        coreLesson:
+          'Exhaust every honest path toward dialogue and reconciliation before choosing conflict.',
+        modernConnection:
+          'Listening calmly during heated disagreements at school or work often resolves issues before they escalate.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/5/1',
+      },
+      {
+        id: 'maha-parva-6',
+        number: 6,
+        sanskritTitle: 'भीष्मपर्व',
+        transliteration: 'Bhishma Parva',
+        englishTitle: 'The Book of Bhishma & the Bhagavad Gita',
+        summary:
+          'Covers the opening ten days of the Kurukshetra battle, Arjuna’s crisis of conscience, the revelation of the Bhagavad Gita, and Bhishma’s fall onto a bed of arrows.',
+        tags: ['Duty', 'Courage', 'Bhagavad Gita', 'Detachment'],
+        keyShloka: {
+          sanskrit:
+            'यतो धर्मः कृष्णततो यतः कृष्णस्ततो जयः।\nयत्र योगेश्वरः कृष्णो यत्र पार्थो धनुर्धरः॥',
+          transliteration:
+            'yato dharmaḥ kṛṣṇatato yataḥ kṛṣṇas tato jayaḥ |\nyatra yogeśvaraḥ kṛṣṇo yatra pārtho dhanurdharaḥ ||',
+          translation:
+            'Wherever Dharma and the Lord of Yoga Krishna unite with sincere effort and skill, there dwell lasting prosperity, victory, and righteousness.',
+        },
+        coreLesson:
+          'Clarity of purpose conquers hesitation: act rightly without being paralyzed by fear or selfish attachment.',
+        modernConnection:
+          'Before exams or major decisions, calming anxiety and focusing on honest effort brings out steady performance.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/6/1',
+      },
+      {
+        id: 'maha-parva-7',
+        number: 7,
+        sanskritTitle: 'द्रोणपर्व',
+        transliteration: 'Drona Parva',
+        englishTitle: 'The Book of Drona & the Cost of War',
+        summary:
+          'Chronicles Drona’s command of the Kaurava army, young Abhimanyu’s heroic stand inside the Chakravyuha, and painful breaches of martial ethics on both sides.',
+        tags: ['Valor', 'Ethics', 'Sacrifice', 'Consequence'],
+        keyShloka: {
+          sanskrit:
+            'न हि सत्यात् परो धर्मो नानृतात् पातकं परम्।\nतस्मात् सत्यं सदा रक्ष्यं धर्मार्थं धर्मवित्तमैः॥',
+          transliteration:
+            'na hi satyāt paro dharmo nānṛtāt pātakaṁ param |\ntasmāt satyaṁ sadā rakṣyaṁ dharmārthaṁ dharmavittamaiḥ ||',
+          translation:
+            'No duty stands higher than truthfulness, and no downfall is deeper than deceit; therefore wise guardians of Dharma always protect truth.',
+        },
+        coreLesson:
+          'Even in urgent crises, bending integrity leaves scars that victory alone cannot heal.',
+        modernConnection:
+          'Taking unethical shortcuts to win a competition undermines trust far more than losing honestly.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/7/1',
+      },
+      {
+        id: 'maha-parva-8',
+        number: 8,
+        sanskritTitle: 'कर्णपर्व',
+        transliteration: 'Karna Parva',
+        englishTitle: 'The Book of Karna & Conflicted Loyalties',
+        summary:
+          'Follows Karna’s command, his intense duel with Arjuna, and the tragedy of noble generosity tangled with loyalty to an unjust cause.',
+        tags: ['Loyalty', 'Generosity', 'Conflict', 'Tragedy'],
+        keyShloka: {
+          sanskrit:
+            'धारणाद् धर्ममित्याहुर्धर्मो धारयते प्रजाः।\nयत् स्याद् धारणसंयुक्तं स धर्म इति निश्चयः॥',
+          transliteration:
+            'dhāraṇād dharmam ity āhur dharmo dhārayate prajāḥ |\nyat syād dhāraṇa-saṁyuktaṁ sa dharma iti niścayaḥ ||',
+          translation:
+            'Dharma is so named because it upholds and sustains all beings; whatever truly supports social harmony and truth is Dharma.',
+        },
+        coreLesson:
+          'True friendship means guiding friends away from wrong choices, not supporting them blindly when they harm others.',
+        modernConnection:
+          'Being a loyal friend includes having the honesty to tell a friend when a plan is unfair or harmful.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/8/1',
+      },
+      {
+        id: 'maha-parva-9',
+        number: 9,
+        sanskritTitle: 'शल्यपर्व',
+        transliteration: 'Shalya Parva',
+        englishTitle: 'The Book of Shalya & the Final Battle',
+        summary:
+          'Recounts the final eighteenth day of battle under Shalya, Duryodhana’s last duel with Bhima, and Balarama’s pilgrimage reflecting on fate and restraint.',
+        tags: ['Closure', 'Pride', 'Balance', 'Destiny'],
+        keyShloka: {
+          sanskrit:
+            'उद्यमेन हि सिध्यन्ति कार्याणि न मनोरथैः।\nन हि सुप्तस्य सिंहस्य प्रविशन्ति मुखे मृगाः॥',
+          transliteration:
+            'udyamena hi sidhyanti kāryāṇi na manorathaiḥ |\nna hi suptasya siṁhasya praviśanti mukhe mṛgāḥ ||',
+          translation:
+            'Goals are achieved through disciplined effort, not mere daydreams—just as deer never walk into the mouth of a sleeping lion.',
+        },
+        coreLesson:
+          'Stubborn pride blinds judgment long after compromise could have saved everything.',
+        modernConnection:
+          'Letting go of ego after making a mistake opens the door to peace and better decisions tomorrow.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/9/1',
+      },
+      {
+        id: 'maha-parva-10',
+        number: 10,
+        sanskritTitle: 'सौप्तिकपर्व',
+        transliteration: 'Sauptika Parva',
+        englishTitle: 'The Book of the Night Raid & Vengeance',
+        summary:
+          'Tells of Ashvatthama’s devastating midnight attack on the sleeping Pandava camp, illustrating how unchecked rage breeds catastrophic loss.',
+        tags: ['Restraint', 'Anger', 'Warning', 'Compassion'],
+        keyShloka: {
+          sanskrit:
+            'क्रोधो हि शत्रुः प्रथमो नराणां\nदेहस्थितो देहविनाशनाय।',
+          transliteration:
+            'krodho hi śatruḥ prathamo narāṇāṁ\ndehasthito deha-vināśanāya |',
+          translation:
+            'Anger is a person’s foremost enemy, dwelling right within one’s own heart and eroding both wisdom and well-being.',
+        },
+        coreLesson:
+          'Vengeance never restores what was lost; it only multiplies sorrow and moral ruin.',
+        modernConnection:
+          'Pausing before sending an angry message protects relationships and self-respect.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/10/1',
+      },
+      {
+        id: 'maha-parva-11',
+        number: 11,
+        sanskritTitle: 'स्त्रीपर्व',
+        transliteration: 'Stri Parva',
+        englishTitle: 'The Book of the Women & Shared Grief',
+        summary:
+          'Portrays Gandhari, Kunti, and the bereaved families mourning at Kurukshetra, honoring human sorrow and questioning the futility of hatred.',
+        tags: ['Empathy', 'Grief', 'Humanity', 'Peace'],
+        keyShloka: {
+          sanskrit:
+            'अहिंसा परमो धर्मस्तथाहिंसा परं तपः।\nअहिंसा परमो यज्ञस्तथाहिंसा परं बलम्॥',
+          transliteration:
+            'ahiṁsā paramo dharmas tathāhiṁsā paraṁ tapaḥ |\nahiṁsā paramo yajñas tathāhiṁsā paraṁ balam ||',
+          translation:
+            'Non-harming compassion is the highest duty, highest discipline, highest offering, and truest strength.',
+        },
+        coreLesson:
+          'Even after victory, empathy reminds us that every conflict carries deep human cost.',
+        modernConnection:
+          'Looking at disagreements through another person’s eyes builds kindness and prevents needless hurt.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/11/1',
+      },
+      {
+        id: 'maha-parva-12',
+        number: 12,
+        sanskritTitle: 'शान्तिपर्व',
+        transliteration: 'Shanti Parva',
+        englishTitle: 'The Book of Peace & Wise Governance',
+        summary:
+          'Presents Bhishma’s monumental teachings to Yudhishthira on Rajadharma (ethical governance), crisis management (Apaddharma), philosophy, and inner peace (Mokshadharma).',
+        tags: ['Governance', 'Philosophy', 'Peace', 'Leadership'],
+        keyShloka: {
+          sanskrit:
+            'यथा धेनुसहस्रेषु वत्सो विन्दति मातरम्।\nतथा पूर्वकृतं कर्म कर्तारमनुगच्छति॥',
+          transliteration:
+            'yathā dhenu-sahasreṣu vatso vindati mātaram |\ntathā pūrva-kṛtaṁ karma kartāram anugacchati ||',
+          translation:
+            'Just as a calf unerringly finds its own mother among a thousand cows, every chosen action returns in time to shape the life of its doer.',
+        },
+        coreLesson:
+          'Good leadership is selfless service anchored in fairness, calm counsel, and moral accountability.',
+        modernConnection:
+          'Student leaders, organizers, and citizens thrive when power is treated as responsibility toward everyone.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/12/1',
+      },
+      {
+        id: 'maha-parva-13',
+        number: 13,
+        sanskritTitle: 'अनुशासनपर्व',
+        transliteration: 'Anushasana Parva',
+        englishTitle: 'The Book of Moral Instruction & Conduct',
+        summary:
+          'Continues Bhishma’s final counsel covering everyday ethics, generosity, respect for elders, charity, non-injury, and the Vishnu Sahasranama before his peaceful departure.',
+        tags: ['Conduct', 'Charity', 'Compassion', 'Discipline'],
+        keyShloka: {
+          sanskrit:
+            'श्रूयतां धर्मसर्वस्वं श्रुत्वा चाप्यवधार्यताम्।\nआत्मनः प्रतिकूलानि परेषां न समाचरेत्॥',
+          transliteration:
+            'śrūyatāṁ dharma-sarvasvaṁ śrutvā cāpy avadhāryatām |\nātmanaḥ pratikūlāni pareṣāṁ na samācaret ||',
+          translation:
+            'Hear the essence of all Dharma, and having heard it, hold it fast: never do to others what you would not wish done to yourself.',
+        },
+        coreLesson:
+          'The core of ethical living is simple: treat every living being with the fairness and kindness you hope to receive.',
+        modernConnection:
+          'The Golden Rule guides daily choices—from classroom kindness to respectful online conversation.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/13/1',
+      },
+      {
+        id: 'maha-parva-14',
+        number: 14,
+        sanskritTitle: 'आश्वमेधिकपर्व',
+        transliteration: 'Ashvamedhika Parva',
+        englishTitle: 'The Book of Renewal & the Anugita',
+        summary:
+          'Describes the healing of the realm after war, Krishna’s Anugita reminder of self-knowledge to Arjuna, and Yudhishthira’s Ashvamedha ceremony honoring unity.',
+        tags: ['Renewal', 'Self-Knowledge', 'Healing', 'Generosity'],
+        keyShloka: {
+          sanskrit:
+            'न त्वहं कामये राज्यं न स्वर्गं नापुनर्भवम्।\nकामये दुःखतप्तानां प्राणिनामार्तिनाशनम्॥',
+          transliteration:
+            'na tv ahaṁ kāmaye rājyaṁ na svargaṁ nāpunarbhavam |\nkāmaye duḥkha-taptānāṁ prāṇinām ārti-nāśanam ||',
+          translation:
+            'I desire neither kingdom nor heaven nor even freedom from rebirth alone; I seek only the relief of suffering for all living beings.',
+        },
+        coreLesson:
+          'True wealth lies in rebuilding harmony and sharing generously rather than clinging to glory.',
+        modernConnection:
+          'Volunteering and rebuilding community after difficult times turn personal success into shared joy.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/14/1',
+      },
+      {
+        id: 'maha-parva-15',
+        number: 15,
+        sanskritTitle: 'आश्रमवासिकपर्व',
+        transliteration: 'Ashramavasika Parva',
+        englishTitle: 'The Book of Renunciation & Reconciliation',
+        summary:
+          'Follows Dhritarashtra, Gandhari, and Kunti as they retire peacefully to the forest hermitage, releasing old bitterness and embracing quiet contemplation.',
+        tags: ['Forgiveness', 'Simplicity', 'Detachment', 'Gratitude'],
+        keyShloka: {
+          sanskrit:
+            'क्षमा धर्मः क्षमा यज्ञः क्षमा वेदाः क्षमा श्रुतम्।\nय एवं वेद तस्येदं सर्वं क्षम्यते स सदा सुखी॥',
+          transliteration:
+            'kṣamā dharmaḥ kṣamā yajñaḥ kṣamā vedāḥ kṣamā śrutam |\nya evaṁ veda tasyedaṁ sarvaṁ kṣamyate sa sadā sukhī ||',
+          translation:
+            'Forgiveness is righteousness, sacrifice, sacred learning, and peace; one who understands patience walks happily through life.',
+        },
+        coreLesson:
+          'Releasing old grudges and living simply frees the mind at every stage of life.',
+        modernConnection:
+          'Respecting elders and forgiving past misunderstandings brings lasting peace to families.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/15/1',
+      },
+      {
+        id: 'maha-parva-16',
+        number: 16,
+        sanskritTitle: 'मौसलपर्व',
+        transliteration: 'Mausala Parva',
+        englishTitle: 'The Book of Impermanence & Self-Destruction',
+        summary:
+          'Narrates the passing of Krishna, the fall of the Vrishni clan through arrogance and infighting, and Arjuna’s realization that outer strength passes away.',
+        tags: ['Impermanence', 'Humility', 'Self-Control', 'Reflection'],
+        keyShloka: {
+          sanskrit:
+            'कालो हि सर्वभूतानि संक्षिपत्यनुपूर्वशः।\nन तस्य कश्चिद् दयितो न द्वेष्योऽस्ति महात्मनः॥',
+          transliteration:
+            'kālo hi sarva-bhūtāni saṁkṣipaty anupūrvaśaḥ |\nna tasya kaścid dayito na dveṣyo’sti mahātmanaḥ ||',
+          translation:
+            'Time gently gathers and transforms all created things in turn; to time, none is favored or rejected above truth.',
+        },
+        coreLesson:
+          'External power is temporary; arrogance and internal division destroy strong communities from within.',
+        modernConnection:
+          'Staying humble when things are going well protects teams and friendships from careless overconfidence.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/16/1',
+      },
+      {
+        id: 'maha-parva-17',
+        number: 17,
+        sanskritTitle: 'महाप्रस्थानिकपर्व',
+        transliteration: 'Mahaprasthanika Parva',
+        englishTitle: 'The Book of the Great Himalayan Journey',
+        summary:
+          'Tells of the Pandavas handing over governance to Parikshit and walking north toward the Himalayas with Draupadi and a loyal dog, reflecting on attachment and integrity.',
+        tags: ['Steadfastness', 'Compassion', 'Duty', 'Letting Go'],
+        keyShloka: {
+          sanskrit:
+            'अतिमानः अतिवादश्च तथात्यागो नराधिप।\nक्रोधश्चात्मविधित्सा च मित्रद्रोहश्च तानि षट्॥',
+          transliteration:
+            'atimānaḥ ativādaś ca tathātyāgo narādhipa |\nkrodhaś cātmavidhitsā ca mitradrohaś ca tāni ṣaṭ ||',
+          translation:
+            'Excessive pride, harsh speech, lack of generosity, anger, selfishness, and betraying friends—these six faults erode one’s spiritual path.',
+        },
+        coreLesson:
+          'True nobility shows in faithfulness to even the humblest companion and in letting go gracefully when one’s work is done.',
+        modernConnection:
+          'Treating every person and animal with compassion—no matter how small—reveals genuine character.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/17/1',
+      },
+      {
+        id: 'maha-parva-18',
+        number: 18,
+        sanskritTitle: 'स्वर्गारोहणपर्व',
+        transliteration: 'Svargarohana Parva',
+        englishTitle: 'The Book of Ascent & Vyasa’s Final Call',
+        summary:
+          'Concludes the epic with Yudhishthira’s final test of compassion, cosmic reconciliation, and Maharishi Vyasa’s timeless plea to choose Dharma for true happiness.',
+        tags: ['Transcendence', 'Wisdom', 'Peace', 'Fulfillment'],
+        keyShloka: {
+          sanskrit:
+            'ऊर्ध्वबाहुर्विरौम्येष न च कश्चिच्छृणोति मे।\nधर्मादर्थश्च कामश्च स किमर्थं न सेव्यते॥',
+          transliteration:
+            'ūrdhva-bāhur viraumy eṣa na ca kaścic chṛṇoti me |\ndharmād arthaś ca kāmaś ca sa kimarthaṁ na sevyate ||',
+          translation:
+            'With uplifted arms I cry out, yet few listen: from Dharma arise both prosperity and fulfillment—why then is Dharma not practiced?',
+        },
+        coreLesson:
+          'Real fulfillment and worldly success grow together when anchored in honesty, kindness, and Dharma.',
+        modernConnection:
+          'Success built on integrity lets you sleep peacefully and leaves the world better than you found it.',
+        onlineReadUrl: 'https://www.itihasa.io/mahabharata/18/1',
+      },
+    ],
+  },
+
+  // -----------------------------------------------------------------------
   // 3. PANCHATANTRA (5 Tantras)
   // -----------------------------------------------------------------------
   {
@@ -968,7 +1406,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
     tradition: 'Artha & Dandaniti · Strategic Governance',
     overview:
       'A classic Indian guide to wise leadership, fair economics, honest administration, and building a safe, prosperous society.',
-    fullOnlineUrl: 'https://www.sacred-texts.com/hin/arta/',
+    fullOnlineUrl: 'https://www.swaveda.com/texts/arthashastra/',
     chapters: [
       {
         id: 'artha-1',
@@ -991,7 +1429,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
           'If you cannot manage your own temper and habits, you are not ready to guide or lead others.',
         modernConnection:
           'Class captains and team leaders who lose their temper or show off lose their team’s trust, while calm and fair leaders bring out everyone’s best.',
-        onlineReadUrl: 'https://www.sacred-texts.com/hin/arta/index.htm',
+        onlineReadUrl: 'https://www.swaveda.com/texts/arthashastra/1/',
       },
       {
         id: 'artha-2',
@@ -1014,7 +1452,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
           'A leader’s real success is the happiness, safety, and well-being of the people they serve.',
         modernConnection:
           'Good student leaders and community organizers measure success by whether everyone in the group is treated fairly and helped to grow.',
-        onlineReadUrl: 'https://www.sacred-texts.com/hin/arta/index.htm',
+        onlineReadUrl: 'https://www.swaveda.com/texts/arthashastra/22/',
       },
     ],
   },
@@ -1038,7 +1476,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
     tradition: 'Darshana · Classical Raja Yoga & Meditation',
     overview:
       'A classic guide to understanding the mind and practicing calm focus. It teaches the Eight Steps of Yoga for building self-discipline, peace, and clear awareness.',
-    fullOnlineUrl: 'https://www.sacred-texts.com/hin/yogasutr.htm',
+    fullOnlineUrl: 'https://vedicpupil.in/library/books/yoga-sutras',
     chapters: [
       {
         id: 'yoga-1',
@@ -1061,7 +1499,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
           'When a lake is still, you can see clearly to the bottom. When your mind is calm, you understand yourself clearly.',
         modernConnection:
           'Taking five quiet minutes away from phones and constant messages helps students clear their heads and focus much better on reading and studying.',
-        onlineReadUrl: 'https://www.sacred-texts.com/hin/yogasutr.htm',
+        onlineReadUrl: 'https://vedicpupil.in/library/books/yoga-sutras/chapter-1',
       },
       {
         id: 'yoga-2',
@@ -1084,7 +1522,7 @@ const ANCIENT_BOOKS: AncientBook[] = [
           'Protect your peace of mind by staying happy for others’ success, kind to those in pain, and calm around unkind people.',
         modernConnection:
           'This simple habit protects students from jealousy and online negativity, making friendships healthier and life much happier.',
-        onlineReadUrl: 'https://www.sacred-texts.com/hin/yogasutr.htm',
+        onlineReadUrl: 'https://www.mantrilo.com/library/books/yoga-sutras/chapter-2',
       },
     ],
   },
@@ -1119,7 +1557,7 @@ export default function AncientKnowledgePage() {
   const currentBook =
     ANCIENT_BOOKS.find((b) => b.id === selectedBookId) || ANCIENT_BOOKS[0];
 
-  // Quietly preload all 6 tiny WebP hero artworks (~24 KB each) for instant tab switching
+  // Quietly preload all 7 tiny WebP hero artworks (~24 KB each) for instant tab switching
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const preload = () => {
@@ -1395,12 +1833,12 @@ export default function AncientKnowledgePage() {
               display: flex;
               align-items: center;
               justify-content: center;
-              gap: 0.65rem;
+              gap: 0.45rem;
               overflow-x: auto;
               overflow-y: hidden;
               scrollbar-width: none;
               -webkit-overflow-scrolling: touch;
-              padding: 0.18rem 0.35rem;
+              padding: 0.18rem 0.25rem;
             }
 
             .ag-lib-tabs::-webkit-scrollbar {
@@ -1410,13 +1848,13 @@ export default function AncientKnowledgePage() {
             .ag-lib-tab {
               display: inline-flex;
               align-items: center;
-              gap: 0.5rem;
+              gap: 0.42rem;
               background: transparent;
               border: 1px solid transparent;
               border-radius: 999px;
-              padding: 0.42rem 0.95rem;
+              padding: 0.4rem 0.78rem;
               color: #CFC6B6;
-              font-size: 0.84rem;
+              font-size: 0.82rem;
               font-weight: 500;
               white-space: nowrap;
               cursor: pointer;
@@ -1462,7 +1900,7 @@ export default function AncientKnowledgePage() {
               user-select: none;
             }
 
-            @media (max-width: 1120px) {
+            @media (max-width: 1260px) {
               .ag-lib-topbar-inner {
                 grid-template-columns: auto auto;
                 grid-template-rows: auto auto;
@@ -1983,6 +2421,13 @@ export default function AncientKnowledgePage() {
                       <path d="M5 9H19V11.5H5V9Z" fill="#C9A55A" />
                       <path d="M6.5 11.5V20M10 11.5V20M14 11.5V20M17.5 11.5V20" stroke="#D8BC7A" strokeWidth="1.6" />
                       <path d="M4 20H20" stroke="#9B7732" strokeWidth="1.6" strokeLinecap="round" />
+                    </svg>
+                  )}
+                  {book.id === 'mahabharata' && (
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <circle cx="12" cy="12" r="8.5" stroke="#E0B65E" strokeWidth="1.7" fill="rgba(212,168,83,0.12)" />
+                      <circle cx="12" cy="12" r="2.2" fill="#E6C77E" stroke="#9B7732" strokeWidth="1" />
+                      <path d="M12 3.5V20.5M3.5 12H20.5M6 6L18 18M18 6L6 18" stroke="#D8BC7A" strokeWidth="1.25" strokeLinecap="round" />
                     </svg>
                   )}
                   {book.id === 'panchatantra' && (
