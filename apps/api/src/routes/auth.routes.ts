@@ -34,6 +34,7 @@ export function createAuthRouter(options: AuthRoutesOptions): Router {
     authController.quickLogin
   );
   router.post('/login', limit, validateBody(LoginRequestSchema), authController.login);
+  router.get('/google/config', authController.getGoogleConfig);
   router.post('/google', limit, validateBody(GoogleAuthRequestSchema), authController.googleLogin);
   router.post('/refresh', limit, validateBody(RefreshTokenRequestSchema), authController.refresh);
   router.post('/logout', authController.logout);

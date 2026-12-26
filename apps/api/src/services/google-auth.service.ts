@@ -1,7 +1,7 @@
 import { OAuth2Client } from 'google-auth-library';
 import { ApiConfig } from '@ai-gurukul/config';
 import { Logger } from '@ai-gurukul/logging';
-import { UnauthorizedError } from '@ai-gurukul/types';
+import { ServiceUnavailableError, UnauthorizedError } from '@ai-gurukul/types';
 
 export interface VerifiedGoogleProfile {
   googleId: string;
@@ -45,6 +45,12 @@ export class GoogleAuthService {
     }
 
     // 2. Production Google verification via google-auth-library
+    if (!this.clientId) {
+      throw new ServiceUnavailableError(
+        'Google Sign-In is not configured on the server yet (missing GOOGLE_CLIENT_ID).'
+      );
+    }
+
     try {
       const ticket = await this.client.verifyIdToken({
         idToken,
@@ -56,6 +62,10 @@ export class GoogleAuthService {
         throw new UnauthorizedError('Invalid Google token: missing required claims');
       }
 
+      if (payload.email_verified === false) {
+        throw new UnauthorizedError('Google account email is not verified');
+      }
+
       return {
         googleId: payload.sub,
         email: payload.email.toLowerCase().trim(),
@@ -64,6 +74,9 @@ export class GoogleAuthService {
         isEmailVerified: payload.email_verified ?? false,
       };
     } catch (err: unknown) {
+      if (err instanceof UnauthorizedError || err instanceof ServiceUnavailableError) {
+        throw err;
+      }
       this.logger.warn({ err }, 'Google ID Token verification failed');
       throw new UnauthorizedError('Failed to verify Google identity token');
     }

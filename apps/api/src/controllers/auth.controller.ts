@@ -130,6 +130,17 @@ export class AuthController {
     }
   };
 
+  public getGoogleConfig = (_req: Request, res: Response): void => {
+    const clientId = this.config.GOOGLE_CLIENT_ID?.trim() || null;
+    res.status(200).json({
+      success: true,
+      data: {
+        enabled: Boolean(clientId),
+        clientId,
+      },
+    });
+  };
+
   public googleLogin = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
     try {
       const { idToken } = req.body as { idToken: string };

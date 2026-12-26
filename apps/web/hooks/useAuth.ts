@@ -226,6 +226,38 @@ export function useAuth() {
     }
   };
 
+  const googleLogin = async (idToken: string): Promise<UserDTO | null> => {
+    if (submitting) return null;
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const res = await apiClient<AuthResponseData>('/auth/google', {
+        method: 'POST',
+        body: JSON.stringify({ idToken }),
+      });
+
+      if (res.success && res.data?.user) {
+        applyAuthenticatedSession(res.data.user, res.data.tokens?.accessToken);
+        return res.data.user;
+      }
+
+      if (mountedRef.current) {
+        setError(res.error?.message || 'Google authentication failed');
+      }
+      return null;
+    } catch {
+      if (mountedRef.current) {
+        setError('Unable to reach server for Google authentication.');
+      }
+      return null;
+    } finally {
+      if (mountedRef.current) {
+        setSubmitting(false);
+      }
+    }
+  };
+
   const login = async (dto: LoginRequestDTO): Promise<boolean> => {
     if (submitting) return false;
     setSubmitting(true);
@@ -315,6 +347,7 @@ export function useAuth() {
     submitting,
     error,
     quickLogin,
+    googleLogin,
     login,
     register,
     logout,

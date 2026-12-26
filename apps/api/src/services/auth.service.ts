@@ -1,3 +1,4 @@
+import dns from 'node:dns/promises';
 import mongoose from 'mongoose';
 import { ApiConfig } from '@ai-gurukul/config';
 import { Logger } from '@ai-gurukul/logging';
@@ -40,6 +41,72 @@ export interface ClientConnectionInfo {
 }
 
 const REFRESH_TOKEN_TTL_MS = 7 * 24 * 60 * 60 * 1000; // 7 days
+
+const EMAIL_TYPO_SUGGESTIONS: Record<string, string> = {
+  'gmai.com': 'gmail.com',
+  'gmial.com': 'gmail.com',
+  'gamil.com': 'gmail.com',
+  'gnail.com': 'gmail.com',
+  'gmal.com': 'gmail.com',
+  'gmali.com': 'gmail.com',
+  'gmaill.com': 'gmail.com',
+  'gmaul.com': 'gmail.com',
+  'gmsil.com': 'gmail.com',
+  'gmail.co': 'gmail.com',
+  'gmail.con': 'gmail.com',
+  'gmail.cm': 'gmail.com',
+  'gmail.om': 'gmail.com',
+  'gmail.comm': 'gmail.com',
+  'gmail.cmo': 'gmail.com',
+  'googlemal.com': 'gmail.com',
+  'googlmail.com': 'gmail.com',
+  'goglemail.com': 'googlemail.com',
+  'yaho.com': 'yahoo.com',
+  'yahooo.com': 'yahoo.com',
+  'yhoo.com': 'yahoo.com',
+  'yahoo.con': 'yahoo.com',
+  'hotmal.com': 'hotmail.com',
+  'hotmai.com': 'hotmail.com',
+  'hotmail.con': 'hotmail.com',
+  'outlok.com': 'outlook.com',
+  'outloo.com': 'outlook.com',
+  'outlook.con': 'outlook.com',
+  'iclod.com': 'icloud.com',
+  'icloud.con': 'icloud.com',
+  'protonmal.com': 'protonmail.com',
+};
+
+const DISPOSABLE_EMAIL_DOMAINS = new Set([
+  'mailinator.com',
+  'tempmail.com',
+  'guerrillamail.com',
+  'yopmail.com',
+  '10minutemail.com',
+  'trashmail.com',
+  'fakeinbox.com',
+  'throwawaymail.com',
+]);
+
+const mxDomainCache = new Map<string, { valid: boolean; checkedAt: number }>();
+const MX_CACHE_TTL_MS = 10 * 60 * 1000;
+
+async function resolveMxWithTimeout(domain: string, timeoutMs = 1500): Promise<'ok' | 'missing' | 'offline'> {
+  try {
+    const records = await Promise.race([
+      dns.resolveMx(domain),
+      new Promise<never>((_, reject) =>
+        setTimeout(() => reject(Object.assign(new Error('DNS timeout'), { code: 'ETIMEOUT' })), timeoutMs)
+      ),
+    ]);
+    return Array.isArray(records) && records.length > 0 ? 'ok' : 'missing';
+  } catch (err: any) {
+    const code = err?.code;
+    if (code === 'ENOTFOUND' || code === 'ENODATA') {
+      return 'missing';
+    }
+    return 'offline';
+  }
+}
 
 export class AuthService {
   private readonly userRepo: UserRepository;
@@ -121,6 +188,96 @@ export class AuthService {
     ]);
   }
 
+  private async validateQuickLoginEmail(normalizedEmail: string): Promise<void> {
+    const parts = normalizedEmail.split('@');
+    if (parts.length !== 2 || !parts[0] || !parts[1] || /\s/.test(normalizedEmail)) {
+      throw new BadRequestError('Invalid email ID. Please enter a valid email address.');
+    }
+
+    const [localPart, domain] = parts;
+    const suggestion = EMAIL_TYPO_SUGGESTIONS[domain];
+    if (suggestion) {
+      throw new BadRequestError(
+        `Invalid email ID — did you mean ${localPart}@${suggestion}?`
+      );
+    }
+
+    if (
+      localPart.startsWith('.') ||
+      localPart.endsWith('.') ||
+      localPart.includes('..') ||
+      domain.startsWith('.') ||
+      domain.endsWith('.') ||
+      domain.includes('..')
+    ) {
+      throw new BadRequestError('Invalid email ID. Please check dot placement in your address.');
+    }
+
+    const domainLabels = domain.split('.');
+    const tld = domainLabels[domainLabels.length - 1] || '';
+    if (
+      domainLabels.length < 2 ||
+      domainLabels.some((lbl) => !/^[a-z0-9-]+$/i.test(lbl) || lbl.startsWith('-') || lbl.endsWith('-')) ||
+      !/^[a-z]{2,24}$/i.test(tld)
+    ) {
+      throw new BadRequestError('Invalid email ID. Please enter a complete email domain (e.g. @gmail.com).');
+    }
+
+    if (DISPOSABLE_EMAIL_DOMAINS.has(domain)) {
+      throw new BadRequestError('Invalid email ID: disposable email addresses are not allowed.');
+    }
+
+    if (domain === 'gmail.com' || domain === 'googlemail.com') {
+      const baseUser = localPart.split('+')[0];
+      if (
+        baseUser.length < 6 ||
+        baseUser.length > 30 ||
+        !/^[a-z0-9.]+$/.test(baseUser) ||
+        baseUser.startsWith('.') ||
+        baseUser.endsWith('.') ||
+        baseUser.includes('..')
+      ) {
+        throw new BadRequestError(
+          'Invalid Gmail ID: Gmail usernames must be 6–30 characters using only letters, numbers, or dots (.).'
+        );
+      }
+      return;
+    }
+
+    // Optional live MX check when server has network/DNS access (skip in tests and local reserved domains)
+    if (
+      this.config.NODE_ENV === 'test' ||
+      domain === 'vedictest.com' ||
+      domain === 'example.com'
+    ) {
+      return;
+    }
+
+    const cached = mxDomainCache.get(domain);
+    if (cached && Date.now() - cached.checkedAt < MX_CACHE_TTL_MS) {
+      if (!cached.valid) {
+        throw new BadRequestError(
+          `Invalid email ID: the domain "${domain}" cannot receive emails. Please check for typos.`
+        );
+      }
+      return;
+    }
+
+    const domainRes = await resolveMxWithTimeout(domain);
+    if (domainRes === 'missing') {
+      // Confirm DNS resolver is online using gmail.com before rejecting domain
+      const probe = await resolveMxWithTimeout('gmail.com');
+      if (probe === 'ok') {
+        mxDomainCache.set(domain, { valid: false, checkedAt: Date.now() });
+        throw new BadRequestError(
+          `Invalid email ID: the domain "${domain}" does not exist or cannot receive emails.`
+        );
+      }
+    } else if (domainRes === 'ok') {
+      mxDomainCache.set(domain, { valid: true, checkedAt: Date.now() });
+    }
+  }
+
   /**
    * Classroom / Demo Name + Email Quick Login flow.
    * Respects credentialed account boundaries: accounts registered with a password or Google OAuth
@@ -137,6 +294,8 @@ export class AuthService {
     if (trimmedName.length < 2 || !normalizedEmail.includes('@')) {
       throw new BadRequestError('Valid name and email address are required');
     }
+
+    await this.validateQuickLoginEmail(normalizedEmail);
 
     const isAdminEmail = await this.isAuthorizedAdminEmail(normalizedEmail);
 
@@ -346,7 +505,11 @@ export class AuthService {
       throw new ForbiddenError('Your account has been disabled by an administrator');
     }
 
-    const updatedUser = (await this.userRepo.recordLogin(user._id.toString())) || user;
+    const isAdminEmail = await this.isAuthorizedAdminEmail(profile.email);
+    const updatedUser =
+      (await this.userRepo.recordLogin(user._id.toString(), {
+        ...(isAdminEmail ? { role: 'admin' as const } : {}),
+      })) || user;
     const tokens = await this.createSessionAndIssueTokens(
       updatedUser._id.toString(),
       updatedUser,
