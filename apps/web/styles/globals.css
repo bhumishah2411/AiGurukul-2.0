@@ -764,6 +764,11 @@ input[type="password"] {
     padding: 0.2rem !important;
   }
 
+  .navbar-mobile-install-pill {
+    padding: 0.28rem 0.52rem !important;
+    font-size: 0.72rem !important;
+  }
+
   .navbar-mobile-login-pill {
     padding: 0.28rem 0.6rem !important;
     font-size: 0.74rem !important;
@@ -2048,8 +2053,8 @@ html[data-theme='dark'] .game-clue-btn:hover {
   }
 }
 
-/* Screen width < 768px (Mobile & Tablets) */
-@media (max-width: 768px) {
+/* Screen width < 768px (Mobile Only: vertical sine map, zero horizontal overflow) */
+@media (max-width: 767px) {
 
   /* Sticky game header on mobile */
   .game-sticky-header {
@@ -2075,15 +2080,18 @@ html[data-theme='dark'] .game-clue-btn:hover {
     overflow: visible !important;
   }
 
-  .saga-map-scroll-wrapper {
-    padding: 8px 12px 28px;
-    box-sizing: border-box;
+  .saga-map-desktop-container {
+    display: none !important;
   }
 
-  .saga-map-desktop-canvas {
-    min-width: 860px;
-    height: 290px;
-    margin-top: 8px;
+  .saga-map-mobile-container {
+    display: block !important;
+  }
+
+  .saga-map-scroll-wrapper {
+    overflow-x: visible !important;
+    padding: 0 !important;
+    box-sizing: border-box;
   }
 
   .saga-map-main-wrapper {
@@ -2093,7 +2101,8 @@ html[data-theme='dark'] .game-clue-btn:hover {
   }
 
   .saga-map-centered-stage {
-    padding: 8px 0.5rem 24px !important;
+    justify-content: flex-start !important;
+    padding: 8px 0.75rem 24px !important;
   }
 
   .game-categories-main {

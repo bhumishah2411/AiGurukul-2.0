@@ -17,6 +17,7 @@ import { AppTelemetryAndFeedback } from '../components/AppTelemetryAndFeedback';
 import { AuthGate } from '../components/AuthGate';
 import { SunlitBackground } from '../components/SunlitBackground';
 import { LanguageProvider } from '../lib/language';
+import { PwaProvider } from '../components/PwaSupport';
 
 const cinzel = Cinzel({
   subsets: ['latin'],
@@ -73,14 +74,24 @@ const notoSansGujarati = Noto_Sans_Gujarati({
 });
 
 export const metadata: Metadata = {
+  applicationName: 'AI Gurukul 2.0',
   title: 'AI Gurukul 2.0 – Ancient Wisdom for Modern Life',
   description:
     'Production-grade Vedic intelligence platform: AI Guidance, Ayurveda Diagnostics, Vedic Knowledge Graph, Sacred RAG, and Interactive Quizzes.',
+  appleWebApp: {
+    capable: true,
+    statusBarStyle: 'default',
+    title: 'AI Gurukul',
+  },
+  other: {
+    'mobile-web-app-capable': 'yes',
+  },
   icons: {
     icon: [
       { url: '/favicon.ico', sizes: 'any' },
       { url: '/icon.svg', type: 'image/svg+xml' },
-      { url: '/icon.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icons/icon-192.png', type: 'image/png', sizes: '192x192' },
+      { url: '/icons/icon-512.png', type: 'image/png', sizes: '512x512' },
     ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
@@ -120,15 +131,17 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         suppressHydrationWarning
       >
         <LanguageProvider>
-          <SunlitBackground />
-          <GlobalNavbar />
-          <AuthGate>
-            <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
-              {children}
-            </main>
-          </AuthGate>
-          <GlobalFooter />
-          <AppTelemetryAndFeedback />
+          <PwaProvider>
+            <SunlitBackground />
+            <GlobalNavbar />
+            <AuthGate>
+              <main style={{ flex: 1, display: 'flex', flexDirection: 'column' }}>
+                {children}
+              </main>
+            </AuthGate>
+            <GlobalFooter />
+            <AppTelemetryAndFeedback />
+          </PwaProvider>
         </LanguageProvider>
       </body>
     </html>

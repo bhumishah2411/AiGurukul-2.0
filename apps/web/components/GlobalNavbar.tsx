@@ -3,12 +3,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { Globe, Menu, X, Sun, Moon } from 'lucide-react';
+import { Globe, Menu, X, Sun, Moon, Download } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
 import { useThemeMode } from '../lib/theme';
 import { useLanguage } from '../lib/language';
 import { LANGUAGE_OPTIONS, SITE_I18N } from '../lib/i18n';
 import { GurukulLotusLogo } from './LotusLogo';
+import { usePwaInstall } from './PwaSupport';
 
 export function GlobalNavbar() {
   const pathname = usePathname() || '/';
@@ -18,6 +19,7 @@ export function GlobalNavbar() {
   const isDark = theme === 'dark';
   const { lang, setLang } = useLanguage();
   const tNav = SITE_I18N[lang].nav;
+  const { isStandalone, triggerInstall } = usePwaInstall();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [langMenuOpen, setLangMenuOpen] = useState(false);
@@ -264,8 +266,38 @@ export function GlobalNavbar() {
           })}
         </nav>
 
-        {/* Right Side User / Auth Profile Widget (Right-aligned) */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.6rem', flexShrink: 0, position: 'relative' }}>
+        {/* Right Side User / Auth Profile Widget & Install CTA (Right-aligned) */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'flex-end', gap: '0.5rem', flexShrink: 0, position: 'relative' }}>
+          {!isStandalone && (
+            <button
+              type="button"
+              suppressHydrationWarning
+              onClick={triggerInstall}
+              aria-label="Install AI Gurukul App"
+              title="Install AI Gurukul App"
+              className="navbar-auth-desktop navbar-install-desktop-btn"
+              style={{
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: '0.36rem',
+                padding: '0.36rem 0.78rem',
+                borderRadius: '999px',
+                background: 'var(--surface-pill)',
+                border: '1px solid var(--border-subtle)',
+                color: isDark ? '#E6C987' : '#6E4710',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                flexShrink: 0,
+                transition: 'all 0.2s ease',
+              }}
+            >
+              <Download size={14} strokeWidth={1.85} aria-hidden="true" />
+              <span>Install App</span>
+            </button>
+          )}
+
           {user ? (
             <div className="navbar-auth-desktop" ref={accountMenuRef} style={{ position: 'relative', display: 'flex', alignItems: 'center' }}>
               <button
@@ -705,6 +737,37 @@ export function GlobalNavbar() {
             </div>
           )}
 
+          {/* Mobile/Tablet Compact Install Pill (< 1024px) */}
+          {!isStandalone && (
+            <button
+              type="button"
+              suppressHydrationWarning
+              onClick={triggerInstall}
+              aria-label="Install AI Gurukul App"
+              title="Install AI Gurukul App"
+              className="navbar-mobile-pill navbar-mobile-install-pill"
+              style={{
+                display: 'none',
+                alignItems: 'center',
+                gap: '0.3rem',
+                padding: '0.3rem 0.65rem',
+                borderRadius: '999px',
+                background: 'var(--surface-pill)',
+                border: '1px solid var(--border-subtle)',
+                color: isDark ? '#E6C987' : '#6E4710',
+                fontSize: '0.76rem',
+                fontWeight: 600,
+                cursor: 'pointer',
+                whiteSpace: 'nowrap',
+                minHeight: '36px',
+                flexShrink: 0,
+              }}
+            >
+              <Download size={13} strokeWidth={1.9} aria-hidden="true" />
+              <span>Install</span>
+            </button>
+          )}
+
           {/* Mobile/Tablet Compact Profile or Login Pill (visible < 1024px) */}
           {user ? (
             <button
@@ -933,6 +996,40 @@ export function GlobalNavbar() {
               gap: '0.85rem',
             }}
           >
+            {/* Mobile Drawer Install App Button */}
+            {!isStandalone && (
+              <button
+                type="button"
+                suppressHydrationWarning
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  triggerInstall();
+                }}
+                style={{
+                  width: '100%',
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  gap: '0.5rem',
+                  padding: '0.62rem 0.9rem',
+                  borderRadius: '10px',
+                  border: isDark
+                    ? '1px solid rgba(212, 175, 106, 0.36)'
+                    : '1px solid rgba(168, 126, 56, 0.38)',
+                  background: isDark
+                    ? 'rgba(198, 164, 92, 0.16)'
+                    : 'rgba(229, 188, 100, 0.24)',
+                  color: isDark ? '#E6C987' : '#6E4710',
+                  fontSize: '0.86rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                <Download size={15} strokeWidth={1.9} aria-hidden="true" />
+                <span>Install App</span>
+              </button>
+            )}
+
             {/* Theme Toggle inside Mobile Drawer */}
             <div
               style={{

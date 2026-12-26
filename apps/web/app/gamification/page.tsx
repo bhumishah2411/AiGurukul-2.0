@@ -2467,6 +2467,32 @@ function getSineSampledPath(maxT: number, steps = 96) {
   return parts.join(' ');
 }
 
+// Mobile Only (< 768px) Vertical Top-to-Bottom Sine-Wave Path (380 x 1620)
+const MOBILE_SINE_W = 380;
+const MOBILE_SINE_H = 1620;
+
+function getMobileVerticalSinePoint(t: number) {
+  const xPct = 50 + 26 * Math.sin(t * 0.65);
+  const yPx = 48 + t * 80;
+  return { xPct, yPx };
+}
+
+const MOBILE_MAP_POINTS = Array.from({ length: 20 }, (_, i) => getMobileVerticalSinePoint(i));
+
+function getMobileVerticalSinePath(maxIndex: number, steps = 140) {
+  const clampedMax = Math.max(0, Math.min(19, maxIndex));
+  const count = Math.max(2, steps);
+  const parts: string[] = [];
+  for (let s = 0; s <= count; s++) {
+    const t = (s / count) * clampedMax;
+    const { xPct, yPx } = getMobileVerticalSinePoint(t);
+    const x = Math.round(((xPct / 100) * MOBILE_SINE_W) * 100) / 100;
+    const y = Math.round(yPx * 100) / 100;
+    parts.push(`${s === 0 ? 'M' : 'L'} ${x},${y}`);
+  }
+  return parts.join(' ');
+}
+
 // ---------------------------------------------------------------------------
 // MAIN COMPONENT
 // ---------------------------------------------------------------------------
@@ -2598,8 +2624,24 @@ export default function GamificationPage() {
   // Notification Toast
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // 3D Avatar Tilt ref
+  // 3D Avatar Tilt & Mobile Active Map Node Auto-Scroll refs
   const avatarCardRef = useRef<HTMLDivElement>(null);
+  const mobileActiveNodeRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    if (screen !== 'saga-map' || sagaViewMode !== 'map') return;
+    if (window.innerWidth >= 768) return;
+
+    const timer = window.setTimeout(() => {
+      mobileActiveNodeRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center',
+      });
+    }, 120);
+
+    return () => window.clearTimeout(timer);
+  }, [screen, sagaViewMode, selectedCategory]);
 
   // Quick Demo Seeker Switcher (Allows testing multiple isolated user tracks directly)
   const loginAsDemoUser = (demoType: 'user1' | 'user2') => {
@@ -4347,6 +4389,195 @@ export default function GamificationPage() {
                         );
                       })}
                     </div>
+                  </div>
+                </div>
+
+                {/* ------------------------------------------------------------- */}
+                {/* MOBILE ONLY (< 768px) VERTICAL TOP-TO-BOTTOM SINE-WAVE MAP    */}
+                {/* ------------------------------------------------------------- */}
+                <div
+                  className="saga-map-mobile-container"
+                  style={{
+                    width: '100%',
+                    maxWidth: '380px',
+                    height: `${MOBILE_SINE_H}px`,
+                    margin: '16px auto 48px',
+                    position: 'relative',
+                  }}
+                >
+                  <svg
+                    viewBox={`0 0 ${MOBILE_SINE_W} ${MOBILE_SINE_H}`}
+                    preserveAspectRatio="none"
+                    style={{
+                      position: 'absolute',
+                      inset: 0,
+                      width: '100%',
+                      height: `${MOBILE_SINE_H}px`,
+                      pointerEvents: 'none',
+                      overflow: 'visible',
+                      zIndex: 1,
+                    }}
+                  >
+                    <defs>
+                      <linearGradient id="goldGradientMobile" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="#D8BC7A" />
+                        <stop offset="50%" stopColor="#C6A45C" />
+                        <stop offset="100%" stopColor="#A98743" />
+                      </linearGradient>
+                      <filter id="goldGlowMobile" x="-25%" y="-10%" width="150%" height="120%">
+                        <feGaussianBlur stdDeviation="4" result="blur" />
+                        <feMerge>
+                          <feMergeNode in="blur" />
+                          <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                      </filter>
+                    </defs>
+
+                    {/* Under-glow ambient trail */}
+                    <path
+                      d={getMobileVerticalSinePath(19, 140)}
+                      stroke="#C6A45C"
+                      strokeWidth="10"
+                      fill="none"
+                      opacity="0.14"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+
+                    {/* Golden dashed path */}
+                    <path
+                      d={getMobileVerticalSinePath(19, 140)}
+                      stroke="#C6A45C"
+                      strokeWidth="4"
+                      fill="none"
+                      strokeDasharray="10 8"
+                      opacity="0.48"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    />
+
+                    {/* Solid illuminated path for completed progression */}
+                    {(() => {
+                      const activeProgressIndex = Math.max(
+                        0,
+                        getHighestContiguousCompleted(selectedCategory, completedLevels) - 1
+                      );
+                      if (activeProgressIndex > 0) {
+                        return (
+                          <path
+                            d={getMobileVerticalSinePath(activeProgressIndex, Math.max(16, activeProgressIndex * 8))}
+                            stroke="url(#goldGradientMobile)"
+                            strokeWidth="5"
+                            fill="none"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            filter="url(#goldGlowMobile)"
+                          />
+                        );
+                      }
+                      return null;
+                    })()}
+                  </svg>
+
+                  {/* 20 Mobile Vertical Sine Nodes */}
+                  <div style={{ position: 'absolute', inset: 0, zIndex: 2 }}>
+                    {Array.from({ length: 20 }).map((_, i) => {
+                      const lvlNum = i + 1;
+                      const isLocked = false;
+                      const isCompleted = completedLevels.includes(`${selectedCategory}-${lvlNum}`);
+                      const activeLevel = getActiveNodeLevel(selectedCategory, completedLevels);
+                      const isCurrent = !isCompleted && lvlNum === activeLevel;
+                      const circleSize = isCurrent ? '56px' : '48px';
+                      const pt = MOBILE_MAP_POINTS[i];
+
+                      return (
+                        <div
+                          key={lvlNum}
+                          ref={isCurrent ? mobileActiveNodeRef : undefined}
+                          onClick={() => {
+                            if (!isLocked) startLevel(lvlNum);
+                            else showToast(`Complete L${lvlNum - 1} to unlock this quest!`);
+                          }}
+                          onTouchStart={() => {
+                            const lvl = CATEGORY_LEVELS[selectedCategory]?.[i];
+                            if (!isLocked && lvl?.image) void preloadGameImage(lvl.image);
+                          }}
+                          style={{
+                            position: 'absolute',
+                            left: `${pt.xPct}%`,
+                            top: `${pt.yPx}px`,
+                            width: circleSize,
+                            height: circleSize,
+                            transform: 'translate(-50%, -50%)',
+                            cursor: isLocked ? 'not-allowed' : 'pointer',
+                            touchAction: 'manipulation',
+                            zIndex: isCurrent ? 5 : 2,
+                          }}
+                        >
+                          {/* Node Circle */}
+                          <div
+                            className={isCurrent ? 'node-pulse-active' : ''}
+                            style={{
+                              width: '100%',
+                              height: '100%',
+                              borderRadius: '50%',
+                              background: isCompleted
+                                ? '#C8963E'
+                                : isCurrent
+                                ? 'var(--surface-elevated)'
+                                : 'var(--surface-glass-strong)',
+                              border: isCurrent
+                                ? '3px solid var(--gold-sacred)'
+                                : isCompleted
+                                ? '2px solid #FFF'
+                                : '2px solid var(--border-strong)',
+                              display: 'flex',
+                              alignItems: 'center',
+                              justifyContent: 'center',
+                              boxShadow: isCurrent
+                                ? '0 0 22px rgba(200, 150, 62, 0.45), 0 6px 18px rgba(92, 67, 28, 0.18)'
+                                : '0 4px 14px rgba(92, 67, 28, 0.14)',
+                              opacity: isLocked ? 0.38 : 1,
+                              filter: isLocked ? 'grayscale(1)' : 'none',
+                              transition: 'all 0.2s ease',
+                            }}
+                          >
+                            <span
+                              style={{
+                                fontFamily: 'var(--font-serif, serif)',
+                                fontSize: isCurrent ? '1.28rem' : '1.05rem',
+                                fontWeight: 800,
+                                color: isCompleted ? '#FFFDF8' : isCurrent ? 'var(--gold-radiance)' : 'var(--text-dust)',
+                              }}
+                            >
+                              {isCompleted ? '✓' : isLocked ? '-' : lvlNum}
+                            </span>
+                          </div>
+
+                          {/* Level Label anchored directly underneath the circle */}
+                          <div
+                            style={{
+                              position: 'absolute',
+                              top: 'calc(100% + 6px)',
+                              left: '50%',
+                              transform: 'translateX(-50%)',
+                              fontSize: '0.72rem',
+                              fontWeight: 700,
+                              color: isCurrent ? 'var(--gold-radiance)' : isCompleted ? 'var(--gold-sacred)' : 'var(--text-vellum)',
+                              background: 'var(--surface-pill)',
+                              backdropFilter: 'blur(8px)',
+                              padding: '2px 8px',
+                              borderRadius: '6px',
+                              whiteSpace: 'nowrap',
+                              border: isCurrent ? '1px solid var(--border-strong)' : '1px solid var(--border-soft)',
+                              pointerEvents: 'none',
+                            }}
+                          >
+                            L{lvlNum}
+                          </div>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               </div>
