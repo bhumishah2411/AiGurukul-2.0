@@ -13,7 +13,13 @@ function mapPathToTelemetry(pathname: string): {
   eventType: ActivityEventType;
   label: string;
 } | null {
-  if (!pathname || pathname.startsWith('/admin') || pathname.startsWith('/login') || pathname.startsWith('/register')) {
+  if (
+    !pathname ||
+    pathname.startsWith('/admin') ||
+    pathname.startsWith('/login') ||
+    pathname.startsWith('/register') ||
+    pathname.startsWith('/offline')
+  ) {
     return null;
   }
   if (pathname.startsWith('/concepts')) {
@@ -105,7 +111,8 @@ export function AppTelemetryAndFeedback() {
     !user ||
     pathname.startsWith('/admin') ||
     pathname.startsWith('/login') ||
-    pathname.startsWith('/register');
+    pathname.startsWith('/register') ||
+    pathname.startsWith('/offline');
 
   const handleFeedbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();

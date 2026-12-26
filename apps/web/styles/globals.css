@@ -764,6 +764,11 @@ input[type="password"] {
     padding: 0.2rem !important;
   }
 
+  .navbar-mobile-install-pill {
+    padding: 0.28rem 0.52rem !important;
+    font-size: 0.72rem !important;
+  }
+
   .navbar-mobile-login-pill {
     padding: 0.28rem 0.6rem !important;
     font-size: 0.74rem !important;
@@ -2048,8 +2053,8 @@ html[data-theme='dark'] .game-clue-btn:hover {
   }
 }
 
-/* Screen width < 768px (Mobile & Tablets) */
-@media (max-width: 768px) {
+/* Screen width < 768px (Mobile Only: vertical sine map, zero horizontal overflow) */
+@media (max-width: 767px) {
 
   /* Sticky game header on mobile */
   .game-sticky-header {
@@ -2075,15 +2080,18 @@ html[data-theme='dark'] .game-clue-btn:hover {
     overflow: visible !important;
   }
 
-  .saga-map-scroll-wrapper {
-    padding: 8px 12px 28px;
-    box-sizing: border-box;
+  .saga-map-desktop-container {
+    display: none !important;
   }
 
-  .saga-map-desktop-canvas {
-    min-width: 860px;
-    height: 290px;
-    margin-top: 8px;
+  .saga-map-mobile-container {
+    display: block !important;
+  }
+
+  .saga-map-scroll-wrapper {
+    overflow-x: visible !important;
+    padding: 0 !important;
+    box-sizing: border-box;
   }
 
   .saga-map-main-wrapper {
@@ -2093,7 +2101,8 @@ html[data-theme='dark'] .game-clue-btn:hover {
   }
 
   .saga-map-centered-stage {
-    padding: 8px 0.5rem 24px !important;
+    justify-content: flex-start !important;
+    padding: 8px 0.75rem 24px !important;
   }
 
   .game-categories-main {
@@ -7432,9 +7441,9 @@ html[data-theme='dark'] .quiz-created-badge {
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(78, 159, 110, 0.12);
-  border: 1px solid rgba(78, 159, 110, 0.28);
-  color: #2D6F4B;
+  background: rgba(217, 180, 107, 0.16);
+  border: 1px solid rgba(168, 126, 56, 0.34);
+  color: #6E4710;
   white-space: nowrap;
 }
 
@@ -7442,7 +7451,7 @@ html[data-theme='dark'] .quiz-created-badge {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #4E9F6E;
+  background: #C68A2E;
   animation: adminPulseDot 2s ease-in-out infinite;
 }
 
@@ -7837,13 +7846,13 @@ html[data-theme='dark'] .admin-card-heading {
 }
 
 html[data-theme='dark'] .admin-live-pill {
-  background: rgba(110, 194, 142, 0.12) !important;
-  border-color: rgba(110, 194, 142, 0.28) !important;
-  color: #6EC28E !important;
+  background: rgba(212, 175, 106, 0.14) !important;
+  border-color: rgba(212, 175, 106, 0.32) !important;
+  color: #E6C987 !important;
 }
 
 html[data-theme='dark'] .admin-live-dot {
-  background: #6EC28E !important;
+  background: #D9B46B !important;
 }
 
 html[data-theme='dark'] .admin-date-select {
