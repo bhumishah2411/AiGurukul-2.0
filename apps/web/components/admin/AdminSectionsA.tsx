@@ -37,7 +37,6 @@ export function OverviewSection({
           value={kpis.activeUsersToday ?? 0}
           sublabel={`${kpis.loginsToday ?? 0} logins today`}
           icon={<Eye size={17} strokeWidth={1.6} aria-hidden="true" />}
-          accent="#6EC28E"
         />
         <AdminStatCard
           label="Active Sessions"
@@ -61,7 +60,7 @@ export function OverviewSection({
           data={data.dailyTrend || []}
           series={[
             { key: 'activities', label: 'Activities', color: '#D9B46B' },
-            { key: 'signups', label: 'New Users', color: '#4EB89B' },
+            { key: 'signups', label: 'New Users', color: '#B8633E' },
           ]}
         />
 
