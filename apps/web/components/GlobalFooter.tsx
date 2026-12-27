@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import Link from 'next/link';
 import Image from 'next/image';
 import { useLanguage } from '../lib/language';
@@ -14,7 +15,27 @@ export function GlobalFooter() {
   const isDark = theme === 'dark';
   const ft = SITE_I18N[lang].footer;
   const [activeModal, setActiveModal] = useState<string | null>(null);
+  const [mounted, setMounted] = useState(false);
   const closeModal = () => setActiveModal(null);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    if (!activeModal || typeof document === 'undefined') return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') closeModal();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [activeModal]);
 
   return (
     <footer className="ag-footer-shell">
@@ -272,7 +293,7 @@ export function GlobalFooter() {
 
         .ag-footer-follow-list {
           list-style: none;
-          margin: 0;
+          margin: 0 0 0.85rem 0;
           padding: 0;
           display: flex;
           flex-direction: column;
@@ -654,128 +675,161 @@ export function GlobalFooter() {
         </div>
       </div>
 
-      {/* Interactive Information Modals */}
-      {activeModal && (
-        <div
-          onClick={closeModal}
-          style={{
-            position: 'fixed',
-            inset: 0,
-            background: 'rgba(43, 33, 24, 0.35)',
-            backdropFilter: 'blur(6px)',
-            zIndex: 9999,
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            padding: '1.5rem',
-          }}
-        >
+      {/* Interactive Information Modals rendered in document.body so footer backdrop-filter/overflow never traps fixed positioning */}
+      {mounted &&
+        activeModal &&
+        createPortal(
           <div
-            onClick={(e) => e.stopPropagation()}
+            onClick={closeModal}
+            role="dialog"
+            aria-modal="true"
             style={{
-              background: 'var(--surface-modal)',
-              backdropFilter: 'blur(18px) saturate(135%)',
-              WebkitBackdropFilter: 'blur(18px) saturate(135%)',
-              border: '1px solid var(--border-strong)',
-              borderRadius: '16px',
-              maxWidth: '560px',
-              width: '100%',
-              padding: '2rem',
-              boxShadow: 'var(--shadow-elevated)',
-              color: 'var(--text-vellum)',
-              maxHeight: '85vh',
-              overflowY: 'auto',
+              position: 'fixed',
+              inset: 0,
+              background: 'var(--surface-overlay, rgba(43, 33, 24, 0.42))',
+              backdropFilter: 'blur(6px)',
+              WebkitBackdropFilter: 'blur(6px)',
+              zIndex: 10050,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              padding: 'clamp(0.85rem, 3vw, 1.5rem)',
             }}
           >
-            {activeModal === 'about' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  About AiGurukul
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-dust)', lineHeight: 1.6 }}>
-                  AiGurukul is an educational and cultural learning platform created to bring India&apos;s timeless knowledge and classical scriptures into everyday modern learning.
-                </p>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-dust)', lineHeight: 1.6 }}>
-                  We combine authentic traditions—such as the Ramayan, Mahabharat, Ayurveda, sacred temples, and Indian culture—with interactive games, quizzes, a knowledge graph, and an AI assistant.
-                </p>
-              </div>
-            )}
-
-            {activeModal === 'howItWorks' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  How It Works
-                </h3>
-                <ul style={{ paddingLeft: '1.2rem', fontSize: '0.88rem', color: 'var(--text-dust)', lineHeight: 1.7 }}>
-                  <li><strong>Games:</strong> Solve progressive sliding puzzles across Ramayan, Mahabharat, Ayurveda, Temples, and Indian Culture.</li>
-                  <li><strong>Quiz Generator:</strong> Test and strengthen your knowledge with topic-based interactive quizzes.</li>
-                  <li><strong>Knowledge Graph:</strong> Explore visual connections across ancient texts, concepts, sages, and traditions.</li>
-                  <li><strong>AI Assistant:</strong> Ask questions and learn with guided scriptural wisdom.</li>
-                </ul>
-              </div>
-            )}
-
-            {activeModal === 'faq' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  Frequently Asked Questions
-                </h3>
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', fontSize: '0.88rem' }}>
-                  <div>
-                    <strong style={{ color: 'var(--gold-radiance)' }}>Q: Is AiGurukul free to use?</strong>
-                    <p style={{ margin: '0.25rem 0 0', color: 'var(--text-dust)' }}>Yes! All learning tools, games, quizzes, and knowledge explorers are free for learners.</p>
-                  </div>
-                  <div>
-                    <strong style={{ color: 'var(--gold-radiance)' }}>Q: How are puzzle levels structured?</strong>
-                    <p style={{ margin: '0.25rem 0 0', color: 'var(--text-dust)' }}>Each realm has 20 progressive levels that scale from 3×3 to 4×4 and 5×5 grids with position-locked hints.</p>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeModal === 'contact' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  Contact Us &amp; Support
-                </h3>
-                <p style={{ fontSize: '0.9rem', color: 'var(--text-dust)', lineHeight: 1.6 }}>
-                  We welcome suggestions, feedback, and support inquiries from students, educators, and learners.
-                </p>
-                <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem' }}>
-                  <div style={{ padding: '0.75rem', background: 'rgba(229, 188, 100, 0.14)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
-                    <strong style={{ color: 'var(--gold-radiance)' }}>Email:</strong>{' '}
-                    <span style={{ color: 'var(--text-vellum)' }}>contact@aigurukul.org</span>
-                  </div>
-                  <div style={{ padding: '0.75rem', background: 'rgba(229, 188, 100, 0.14)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
-                    <strong style={{ color: 'var(--gold-radiance)' }}>Location:</strong>{' '}
-                    <span style={{ color: 'var(--text-vellum)' }}>India</span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            <button
-              type="button"
-              suppressHydrationWarning
-              onClick={closeModal}
+            <div
+              onClick={(e) => e.stopPropagation()}
               style={{
-                marginTop: '1.5rem',
+                background: 'var(--surface-modal)',
+                backdropFilter: 'blur(18px) saturate(135%)',
+                WebkitBackdropFilter: 'blur(18px) saturate(135%)',
+                border: '1px solid var(--border-strong)',
+                borderRadius: '16px',
+                maxWidth: '540px',
                 width: '100%',
-                background: 'linear-gradient(135deg, #E5BC64 0%, #C8963E 100%)',
-                color: '#2B1D0E',
-                border: '1px solid rgba(184, 144, 72, 0.5)',
-                borderRadius: '8px',
-                padding: '0.65rem',
-                fontSize: '0.9rem',
-                fontWeight: 700,
-                cursor: 'pointer',
+                padding: 'clamp(1.25rem, 3.2vw, 1.85rem)',
+                boxShadow: 'var(--shadow-elevated)',
+                color: 'var(--text-vellum)',
+                maxHeight: 'calc(100dvh - 2rem)',
+                overflowY: 'auto',
+                position: 'relative',
               }}
             >
-              {ft.close}
-            </button>
-          </div>
-        </div>
-      )}
+              <button
+                type="button"
+                aria-label={ft.close}
+                onClick={closeModal}
+                style={{
+                  position: 'sticky',
+                  top: 0,
+                  float: 'right',
+                  marginLeft: '0.75rem',
+                  width: '32px',
+                  height: '32px',
+                  borderRadius: '50%',
+                  border: '1px solid var(--border-subtle)',
+                  background: 'var(--surface-pill)',
+                  color: 'var(--text-vellum)',
+                  fontSize: '1.1rem',
+                  lineHeight: 1,
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                }}
+              >
+                &times;
+              </button>
+
+              {activeModal === 'about' && (
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 0.85rem 0', paddingRight: '2.25rem' }}>
+                    About AiGurukul
+                  </h3>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--text-dust)', lineHeight: 1.65, margin: '0 0 0.75rem 0' }}>
+                    AiGurukul is an educational and cultural learning platform created to bring India&apos;s timeless knowledge and classical scriptures into everyday modern learning.
+                  </p>
+                  <p style={{ fontSize: '0.92rem', color: 'var(--text-dust)', lineHeight: 1.65, margin: 0 }}>
+                    We combine authentic traditions—such as the Ramayan, Mahabharat, Ayurveda, sacred temples, and Indian culture—with interactive games, quizzes, a knowledge graph, and an AI assistant.
+                  </p>
+                </div>
+              )}
+
+              {activeModal === 'howItWorks' && (
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 0.85rem 0', paddingRight: '2.25rem' }}>
+                    How It Works
+                  </h3>
+                  <ul style={{ paddingLeft: '1.2rem', fontSize: '0.9rem', color: 'var(--text-dust)', lineHeight: 1.7, margin: 0 }}>
+                    <li><strong>Games:</strong> Solve progressive sliding puzzles across Ramayan, Mahabharat, Ayurveda, Temples, and Indian Culture.</li>
+                    <li><strong>Quiz Generator:</strong> Test and strengthen your knowledge with topic-based interactive quizzes.</li>
+                    <li><strong>Knowledge Graph:</strong> Explore visual connections across ancient texts, concepts, sages, and traditions.</li>
+                    <li><strong>AI Assistant:</strong> Ask questions and learn with guided scriptural wisdom.</li>
+                  </ul>
+                </div>
+              )}
+
+              {activeModal === 'faq' && (
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 0.85rem 0', paddingRight: '2.25rem' }}>
+                    Frequently Asked Questions
+                  </h3>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.95rem', fontSize: '0.9rem' }}>
+                    <div>
+                      <strong style={{ color: 'var(--gold-radiance)' }}>Q: Is AiGurukul free to use?</strong>
+                      <p style={{ margin: '0.25rem 0 0', color: 'var(--text-dust)', lineHeight: 1.6 }}>Yes! All learning tools, games, quizzes, and knowledge explorers are free for learners.</p>
+                    </div>
+                    <div>
+                      <strong style={{ color: 'var(--gold-radiance)' }}>Q: How are puzzle levels structured?</strong>
+                      <p style={{ margin: '0.25rem 0 0', color: 'var(--text-dust)', lineHeight: 1.6 }}>Each realm has 20 progressive levels that scale from 3×3 to 4×4 and 5×5 grids with position-locked hints.</p>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {activeModal === 'contact' && (
+                <div>
+                  <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 0.85rem 0', paddingRight: '2.25rem' }}>
+                    Contact Us &amp; Support
+                  </h3>
+                  <p style={{ fontSize: '0.9rem', color: 'var(--text-dust)', lineHeight: 1.65, margin: 0 }}>
+                    We welcome suggestions, feedback, and support inquiries from students, educators, and learners.
+                  </p>
+                  <div style={{ marginTop: '1rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', fontSize: '0.88rem' }}>
+                    <div style={{ padding: '0.75rem', background: 'rgba(229, 188, 100, 0.14)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+                      <strong style={{ color: 'var(--gold-radiance)' }}>Email:</strong>{' '}
+                      <span style={{ color: 'var(--text-vellum)' }}>contact@aigurukul.org</span>
+                    </div>
+                    <div style={{ padding: '0.75rem', background: 'rgba(229, 188, 100, 0.14)', border: '1px solid var(--border-subtle)', borderRadius: '8px' }}>
+                      <strong style={{ color: 'var(--gold-radiance)' }}>Location:</strong>{' '}
+                      <span style={{ color: 'var(--text-vellum)' }}>India</span>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              <button
+                type="button"
+                suppressHydrationWarning
+                onClick={closeModal}
+                style={{
+                  marginTop: '1.35rem',
+                  width: '100%',
+                  background: 'linear-gradient(135deg, #E5BC64 0%, #C8963E 100%)',
+                  color: '#2B1D0E',
+                  border: '1px solid rgba(184, 144, 72, 0.5)',
+                  borderRadius: '8px',
+                  padding: '0.65rem',
+                  fontSize: '0.9rem',
+                  fontWeight: 700,
+                  cursor: 'pointer',
+                }}
+              >
+                {ft.close}
+              </button>
+            </div>
+          </div>,
+          document.body
+        )}
     </footer>
   );
 }
