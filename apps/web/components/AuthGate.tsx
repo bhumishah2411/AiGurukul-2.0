@@ -4,7 +4,7 @@ import React, { useEffect } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '../hooks/useAuth';
 
-const PUBLIC_AUTH_ROUTES = ['/login', '/register', '/offline'];
+const PUBLIC_AUTH_ROUTES = ['/login', '/register', '/offline', '/privacy', '/terms'];
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
   const pathname = usePathname() || '/';

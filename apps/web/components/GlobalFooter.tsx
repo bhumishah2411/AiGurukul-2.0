@@ -255,16 +255,30 @@ export function GlobalFooter() {
         .ag-footer-legal-btn {
           background: none;
           border: none;
-          padding: 0;
+          padding: 0.25rem 0;
           color: #5A4A3A;
           font-size: 0.78rem;
           font-family: inherit;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
           cursor: pointer;
           transition: color 0.2s ease;
         }
 
         .ag-footer-legal-btn:hover {
           color: #8A5E1B;
+        }
+
+        .ag-footer-follow-list {
+          list-style: none;
+          margin: 0;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          align-items: inherit;
+          gap: 0.48rem;
+          width: 100%;
         }
 
         @media (max-width: 1259px) {
@@ -347,7 +361,7 @@ export function GlobalFooter() {
           }
         }
 
-        @media (max-width: 679px) {
+        @media (max-width: 767px) {
           footer.ag-footer-shell {
             padding: 0 !important;
           }
@@ -392,8 +406,13 @@ export function GlobalFooter() {
 
           .ag-footer-bottom {
             padding: 0.85rem 16px;
-            gap: 0.45rem 0.7rem;
-            font-size: 0.74rem;
+            gap: 0.35rem 0.75rem;
+            font-size: 0.76rem;
+          }
+
+          .ag-footer-legal-btn {
+            min-height: 32px;
+            padding: 0.25rem 0.15rem;
           }
 
           .ag-footer-copyright {
@@ -572,66 +591,21 @@ export function GlobalFooter() {
 
             <div className="ag-footer-vdivider" aria-hidden="true" />
 
-            {/* Section 5: Follow Us */}
+            {/* Section 5: Connect & Legal */}
             <div className="ag-footer-follow">
-              <h4 className="ag-footer-col-title">{ft.followUs}</h4>
-              <div className="ag-footer-social-row">
-                <a
-                  href="https://youtube.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="YouTube"
-                  aria-label="YouTube"
-                  className="ag-footer-social-btn"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65">
-                    <rect x="2.5" y="5" width="19" height="14" rx="4" />
-                    <polygon points="10,9 15.5,12 10,15" fill="currentColor" stroke="none" />
-                  </svg>
-                </a>
-
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="Instagram"
-                  aria-label="Instagram"
-                  className="ag-footer-social-btn"
-                >
-                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65">
-                    <rect x="3" y="3" width="18" height="18" rx="5" />
-                    <circle cx="12" cy="12" r="4" />
-                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-                  </svg>
-                </a>
-
-                <a
-                  href="https://linkedin.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="LinkedIn"
-                  aria-label="LinkedIn"
-                  className="ag-footer-social-btn"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.37 8.22 13.48 9.2 13.02 9.93V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45C13.42 11.78 14.03 11.09 15.07 11.09C16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
-                  </svg>
-                </a>
-
-                <a
-                  href="https://x.com"
-                  target="_blank"
-                  rel="noreferrer"
-                  title="X"
-                  aria-label="X"
-                  className="ag-footer-social-btn"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4l11.733 16h4.267l-11.733 -16z" />
-                    <path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772" />
-                  </svg>
-                </a>
-              </div>
+              <h4 className="ag-footer-col-title">{ft.support} &amp; Legal</h4>
+              <ul className="ag-footer-follow-list">
+                <li>
+                  <Link href="/privacy" className="ag-footer-link">
+                    {ft.privacy}
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="ag-footer-link">
+                    {ft.terms}
+                  </Link>
+                </li>
+              </ul>
 
               <div className="ag-footer-made-pill">
                 <span>{ft.madeWith}</span>
@@ -661,23 +635,13 @@ export function GlobalFooter() {
         <div className="ag-footer-bottom">
           <span className="ag-footer-copyright">{ft.copyright}</span>
           <span className="ag-footer-bottom-sep ag-footer-bottom-sep-first" aria-hidden="true">|</span>
-          <button
-            type="button"
-            suppressHydrationWarning
-            onClick={() => setActiveModal('privacy')}
-            className="ag-footer-legal-btn"
-          >
+          <Link href="/privacy" className="ag-footer-legal-btn">
             {ft.privacy}
-          </button>
+          </Link>
           <span className="ag-footer-bottom-sep" aria-hidden="true">|</span>
-          <button
-            type="button"
-            suppressHydrationWarning
-            onClick={() => setActiveModal('terms')}
-            className="ag-footer-legal-btn"
-          >
+          <Link href="/terms" className="ag-footer-legal-btn">
             {ft.terms}
-          </button>
+          </Link>
           <span className="ag-footer-bottom-sep" aria-hidden="true">|</span>
           <button
             type="button"
@@ -787,28 +751,6 @@ export function GlobalFooter() {
                     <span style={{ color: 'var(--text-vellum)' }}>India</span>
                   </div>
                 </div>
-              </div>
-            )}
-
-            {activeModal === 'privacy' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  Privacy Policy
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-dust)', lineHeight: 1.6 }}>
-                  AiGurukul Technologies respects your privacy. We do not sell or share personal learner information with third parties.
-                </p>
-              </div>
-            )}
-
-            {activeModal === 'terms' && (
-              <div>
-                <h3 style={{ fontFamily: 'var(--font-serif, serif)', color: 'var(--gold-radiance)', margin: '0 0 1rem 0' }}>
-                  Terms of Service
-                </h3>
-                <p style={{ fontSize: '0.88rem', color: 'var(--text-dust)', lineHeight: 1.6 }}>
-                  All educational content, games, and Ayurvedic guidance on AiGurukul are provided for cultural and educational enrichment only and do not substitute for professional medical advice.
-                </p>
               </div>
             )}
 

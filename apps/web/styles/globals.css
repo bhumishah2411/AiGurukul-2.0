@@ -6617,13 +6617,13 @@ html[data-theme='dark'] .ag-footer-col-title {
 
 html[data-theme='dark'] .ag-footer-brand-tagline,
 html[data-theme='dark'] .ag-footer-link:hover,
-html[data-theme='dark'] .ag-footer-legal-btn:hover {
+html[data-theme='dark'] footer.ag-footer-shell .ag-footer-legal-btn:hover {
   color: #D4AF63 !important;
 }
 
 html[data-theme='dark'] .ag-footer-brand-desc,
 html[data-theme='dark'] .ag-footer-bottom,
-html[data-theme='dark'] .ag-footer-legal-btn {
+html[data-theme='dark'] footer.ag-footer-shell .ag-footer-legal-btn {
   color: #B5AA99 !important;
 }
 
